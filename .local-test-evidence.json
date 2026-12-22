@@ -1,6 +1,6 @@
 {
-  "commit": "b50fb802df09e29b7fd3fb457c48d0894bb6e662",
+  "commit": "a00bbdf1c7ac972562055816189dcc481dc78892",
   "result": "pass",
-  "command": "scripts/local-tests.sh",
-  "at": "2026-11-04T19:42:15Z"
+  "command": "/bin/bash -e -c scripts/local-tests.sh && node --test --test-reporter=tap test/browser/custom-input.e2e.mjs",
+  "at": "2026-12-22T05:36:57Z"
 }
