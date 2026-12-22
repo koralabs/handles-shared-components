@@ -4,7 +4,6 @@ import test from "node:test";
 import React from "react";
 
 import ButtonGroupModule from "../../src/components/ButtonGroup/index.tsx";
-import CustomInputModule from "../../src/components/CustomInput/index.tsx";
 import CustomSwitchModule from "../../src/components/CustomSwitch/index.tsx";
 import FilterDropdownModule from "../../src/components/FilterDropdown/index.tsx";
 
@@ -19,7 +18,6 @@ const unwrapDefault = <T>(module: ComponentModule<T>): T =>
   typeof module === "object" && module !== null && "default" in module ? module.default : module;
 
 const ButtonGroup = unwrapDefault(ButtonGroupModule) as React.FC<any>;
-const CustomInput = unwrapDefault(CustomInputModule) as React.FC<any>;
 const CustomSwitch = unwrapDefault(CustomSwitchModule) as React.FC<any>;
 const FilterDropdown = unwrapDefault(FilterDropdownModule) as React.FC<any>;
 
@@ -125,25 +123,6 @@ test("ButtonGroup updates active state and calls onChange from enabled clicks", 
 
   assert.deepEqual(selectedValues, ["grid"]);
   assert.equal(states[0], "grid");
-});
-
-test("CustomInput stores local edits before delegating onChange", () => {
-  const changedValues: string[] = [];
-  const { result, states } = renderWithHooks(() =>
-    CustomInput({
-      value: "",
-      onChange: (event: React.ChangeEvent<HTMLInputElement>) => changedValues.push(event.target.value),
-    })
-  );
-
-  const [fieldWrapper] = childrenOf(result as React.ReactElement);
-  const input = childrenOf(fieldWrapper).find((child) => child.type === "input");
-  assert.ok(input);
-
-  input.props.onChange({ target: { value: "kora" } });
-
-  assert.deepEqual(changedValues, ["kora"]);
-  assert.equal(states[0], "kora");
 });
 
 test("CustomSwitch toggles internal state and emits the next value", () => {

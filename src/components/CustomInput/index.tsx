@@ -8,9 +8,9 @@ import React, {
 import { RegisterOptions } from "react-hook-form";
 import { MdError } from "react-icons/md";
 
-// this custom input allows for both controlled and uncontrolled state. Meaning we can use react-hook-form as well as our own state:
+// Omit value to store edits locally, or pass value (including an empty string) to control the input.
 
-// -- Using our own state example:
+// -- Controlled input example:
 
 // <CustomInput value={test} onChange={(event) => setTest(event.target.value)} />
 
@@ -54,7 +54,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
   fullWidth,
   ...rest
 }: CustomInputProps) => {
-  const [localValue, setLocalValue] = useState(value || "");
+  const [localValue, setLocalValue] = useState(value ?? "");
 
   useEffect(() => {
     if (value !== undefined) {
@@ -63,7 +63,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
   }, [value]);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (!value) {
+    if (value === undefined) {
       setLocalValue(event.target.value);
     }
     onChange?.(event);
@@ -82,10 +82,11 @@ const CustomInput: React.FC<CustomInputProps> = ({
 
         <input
           type={type}
+          name={name}
           disabled={disabled}
           placeholder={placeholder || ""}
-          value={register ? undefined : value || localValue}
-          onChange={onChange ? handleChange : undefined}
+          value={register ? undefined : value ?? localValue}
+          onChange={handleChange}
           {...(register ? register(name, registerOptions) : {})} // Use register if provided, else, do nothing
           className={`formfield-box transition-all text-white bg-brand-300 rounded-lg w-full
           ${className}
