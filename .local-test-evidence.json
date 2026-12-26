@@ -1,6 +1,6 @@
 {
-  "commit": "a00bbdf1c7ac972562055816189dcc481dc78892",
+  "commit": "ddfab6d3e76fc4c68a53323393a35343d8f91f62",
   "result": "pass",
-  "command": "/bin/bash -e -c scripts/local-tests.sh && node --test --test-reporter=tap test/browser/custom-input.e2e.mjs",
-  "at": "2026-12-22T05:36:57Z"
+  "command": "bash -ec scripts/local-tests.sh && npm run build-storybook -- --disable-telemetry && node --test --test-concurrency=1 test/browser/custom-input.e2e.mjs test/browser/storybook.e2e.mjs",
+  "at": "2026-12-26T21:37:58Z"
 }
